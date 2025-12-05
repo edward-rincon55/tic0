@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juego - Habilidades</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    /* ==== FONDO PROFESIONAL NEÓN ==== */
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: radial-gradient(circle at center, #8a00ff 0%, #000 70%);
+        background-size: 200% 200%;
+        animation: movimiento 12s infinite alternate;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    @keyframes movimiento {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 100% 100%; }
+    }
+
+    /* ==== TARJETA 3D (BOTÓN) ==== */
+    .flip-card {
+        width: 280px;
+        height: 120px;
+        perspective: 1000px;
+        margin-bottom: 20px;
+    }
+
+    .flip-card-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transition: transform 0.7s;
+        transform-style: preserve-3d;
+        cursor: pointer;
+    }
+
+    /* Girar a la derecha cuando pasa el cursor */
+    .flip-card:hover .flip-card-inner {
+        transform: rotateY(-180deg);
+    }
+
+    /* Cara frontal */
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        font-weight: bold;
+        box-shadow: 0 0 25px #b300ff, 0 0 45px #b300ff;
+    }
+
+    .flip-card-front {
+        background: #b300ff;
+        color: white;
+    }
+
+    /* Cara trasera (mensaje) */
+    .flip-card-back {
+        background: #ff00ff;
+        color: #fff;
+        transform: rotateY(180deg);
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    /* ==== CONTENEDOR OCULTO PARA EL JUEGO ==== */
+    #contenedorJuego {
+        display: none;
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    /* ==== BOTÓN VOLVER ==== */
+    .btn-volver {
+        margin-top: 40px;
+        background: #222;
+        color: white;
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 8px;
+        border: 2px solid #b300ff;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-volver:hover {
+        background: #b300ff;
+        color: white;
+        box-shadow: 0 0 20px #b300ff;
+    }
+
+</style>
+</head>
+
+<body>
+
+    <!-- BOTÓN FLIP 3D -->
+    <div class="flip-card" onclick="mostrarJuego()">
+        <div class="flip-card-inner">
+
+            <!-- Frente -->
+            <div class="flip-card-front">
+                JUGAR
+            </div>
+
+            <!-- Atrás -->
+            <div class="flip-card-back">
+                Juega para potencializar tus habilidades<br>
+                descubriendo palabras con pistas.<br>
+                <b>¡Los primeros 3 llevan premio!</b>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DEL JUEGO -->
+    <div id="contenedorJuego">
+        <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation"
+        allowfullscreen width="795" height="690" frameborder="0"
+        src="https://www.educaplay.com/game/27035577-el_guardian_del_ordenador.html"></iframe>
+    </div>
+
+    <!-- BOTÓN VOLVER A INDEX -->
+    <a href="index.html">
+        <button class="btn-volver">Volver</button>
+    </a>
+
+
+<script>
+function mostrarJuego() {
+    document.querySelector(".flip-card").style.display = "none";
+    document.getElementById("contenedorJuego").style.display = "block";
+}
+</script>
+
+</body>
+</html>

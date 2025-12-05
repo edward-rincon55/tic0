@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SISTEMAS - VIDEOS</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        color: #dffaff;
+        text-align: center;
+
+        /* FONDO ULTRA PRO — GRID CYBER NEON */
+        background:
+            linear-gradient(rgba(0, 10, 20, 0.8), rgba(0, 10, 20, 0.9)),
+            url('https://i.imgur.com/hS0J7Pn.png');
+        background-size: cover;
+        background-attachment: fixed;
+        animation: fadebg 8s infinite alternate;
+    }
+
+    @keyframes fadebg {
+        0% { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(25deg); }
+    }
+
+    h1 {
+        font-size: 42px;
+        margin-top: 40px;
+        text-shadow: 
+            0 0 18px #00eaff,
+            0 0 40px #00cfff,
+            0 0 60px #0099ff;
+        letter-spacing: 3px;
+    }
+
+    /* CONTENEDOR VERTICAL */
+    .contenedor {
+        width: 60%;
+        margin: 60px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* BOTONES SUPER CHIMBOS VERTICALES */
+    .btn {
+        padding: 22px;
+        font-size: 24px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        border-radius: 12px;
+
+        background: rgba(0, 40, 80, 0.3);
+        color: #00eaff;
+
+        backdrop-filter: blur(10px);
+        border-left: 5px solid #00eaff;
+        border-right: 5px solid transparent;
+
+        box-shadow:
+            0 0 15px #00eaff,
+            inset 0 0 20px rgba(0, 120, 180, 0.4);
+
+        transition: 0.25s;
+    }
+
+    .btn:hover {
+        transform: translateX(12px) scale(1.05);
+        border-right: 5px solid #00eaff;
+        background: rgba(0, 80, 160, 0.5);
+
+        box-shadow:
+            0 0 25px #00eaff,
+            inset 0 0 30px #00eaff;
+        color: white;
+    }
+
+    /* VISOR EMERGENTE */
+    #visor {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,20,0.95);
+        display: none;
+        z-index: 9999;
+        text-align: center;
+        padding-top: 60px;
+        backdrop-filter: blur(5px);
+    }
+
+    #visor video {
+        width: 75%;
+        max-height: 65%;
+        border: 3px solid #00eaff;
+        border-radius: 18px;
+        box-shadow: 0 0 40px #00eaff;
+    }
+
+    #cerrar {
+        margin-top: 25px;
+        padding: 15px 35px;
+        background: #ff0033;
+        border: none;
+        color: white;
+        border-radius: 12px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 0 18px red;
+        transition: 0.2s;
+    }
+
+    #cerrar:hover {
+        background: #ff3344;
+        transform: scale(1.15);
+    }
+
+    /* VOLVER */
+    #volver {
+        margin-top: 50px;
+        padding: 15px 30px;
+        background: #00ffa6;
+        color: #003322;
+        border: none;
+        border-radius: 12px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 0 18px #00ffa6;
+        transition: 0.2s;
+    }
+
+    #volver:hover {
+        transform: scale(1.15);
+        box-shadow: 0 0 35px #00ffa6;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>SISTEMAS - SELECCIONA UN SISTEMA OPERATIVO</h1>
+
+<!-- BOTONES EN VERTICAL -->
+<div class="contenedor">
+    <button class="btn" onclick="abrirVideo('XP.mp4')">Windows XP</button>
+    <button class="btn" onclick="abrirVideo('Windows 7.mp4')">Windows 7</button>
+    <button class="btn" onclick="abrirVideo('Windows 8.mp4')">Windows 8</button>
+    <button class="btn" onclick="abrirVideo('Windows 10.mp4')">Windows 10</button>
+    <button class="btn" onclick="abrirVideo('Windows 11.mp4')">Windows 11</button>
+    <button class="btn" onclick="abrirVideo('Ubuntu.mp4')">Ubuntu</button>
+</div>
+
+<!-- VOLVER -->
+<a href="tema5.html"><button id="volver">Volver a Tema 5</button></a>
+
+<!-- VISOR EMERGENTE -->
+<div id="visor">
+    <video id="videoPlayer" controls></video><br>
+    <button id="cerrar" onclick="cerrarVideo()">Cerrar</button>
+</div>
+
+<script>
+function abrirVideo(archivo) {
+    const visor = document.getElementById("visor");
+    const video = document.getElementById("videoPlayer");
+
+    video.src = archivo;
+    visor.style.display = "block";
+    video.play();
+}
+
+function cerrarVideo() {
+    const visor = document.getElementById("visor");
+    const video = document.getElementById("videoPlayer");
+
+    video.pause();
+    video.currentTime = 0;
+    visor.style.display = "none";
+}
+</script>
+
+</body>
+</html>

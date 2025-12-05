@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tema 1 - atajos de software</title>
+
+<style>
+    body {
+        font-family: arial, sans-serif;
+        background: #0d0d0d;
+        color: white;
+        margin: 0;
+        padding: 40px;
+        text-align: center;
+        animation: fadein 1s;
+    }
+
+    @keyframes fadein {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    h1 {
+        font-size: 38px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px #00a2ff;
+    }
+
+    .card {
+        background: #1a1a1a;
+        border-radius: 15px;
+        padding: 30px;
+        max-width: 900px;
+        margin: auto;
+        box-shadow: 0 0 25px #0077cc;
+        text-align: justify;
+        line-height: 1.7em;
+        font-size: 18px;
+        animation: slide 0.8s;
+    }
+
+    @keyframes slide {
+        from { transform: translatey(40px); opacity: 0; }
+        to { transform: translatey(0); opacity: 1; }
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 30px;
+        background: #0088ff;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #0fb3ff;
+        box-shadow: 0 0 15px #0fb3ff;
+    }
+
+    /* Botón PDF */
+    .btn-pdf {
+        display: inline-block;
+        margin-top: 15px;
+        background: #ff0000;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .btn-pdf:hover {
+        background: #ff4d4d;
+        box-shadow: 0 0 15px #ff4d4d;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO MP4 AL ABRIR LA PÁGINA -->
+<audio autoplay>
+    <source src="audio.mp4" type="audio/mp4">
+</audio>
+
+<h1>ATAJOS DE INFORMACIÓN DE SOFTWARE</h1>
+
+<div class="card">
+
+<p>
+La presente investigación se centró en el análisis detallado de los atajos utilizados dentro del equipo para optimizar su manejo y acceder de forma rápida a sus propiedades principales. Durante el estudio se identificaron combinaciones clave que permiten al usuario realizar diagnósticos más eficientes, agilizar procesos y obtener información relevante sin necesidad de recorrer múltiples menús. Estas herramientas resultan esenciales al momento de realizar mantenimiento, ya que facilitan la verificación de características técnicas, el estado del sistema y el rendimiento general. El análisis mostró que el uso adecuado de estos atajos contribuye a una mayor productividad y reduce tiempos de intervención. Asimismo, se evidenció que su aplicación favorece la precisión en la revisión y el control de configuraciones internas del software.
+</p>
+
+<p>
+De igual manera, se evaluó cómo cada atajo influye en la eficiencia operativa, permitiendo que las tareas de mantenimiento y supervisión sean más fluidas y organizadas. Se observaron accesos directos que brindan información inmediata sobre componentes del sistema, paneles de control, administrador de tareas y recursos del equipo. Esta revisión permitió establecer una guía clara de uso, asegurando que el personal técnico pueda acceder rápidamente a la información necesaria para diagnosticar fallas o verificar el funcionamiento correcto del software. Gracias a esta investigación, se logró un entendimiento más profundo de la utilidad y relevancia de estos atajos dentro de los procesos de soporte técnico. En conclusión, su implementación adecuada optimiza las actividades de mantenimiento y mejora significativamente la gestión del equipo.
+</p>
+
+</div>
+
+<!-- BOTÓN VOLVER AL INICIO -->
+<a href="index.html" class="btn">volver al inicio</a>
+
+<!-- BOTÓN ABRIR PDF -->
+<br>
+<a href="Taller Software.pdf" class="btn-pdf" target="_blank">PDF</a>
+
+</body>
+</html>

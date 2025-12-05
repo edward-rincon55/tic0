@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>INSTALACIÓN EN VIRTUALBOX</title>
+
+    <style>
+        body {
+            background: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            animation: fade 1.5s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-top: 40px;
+            text-shadow: 0 0 15px #ff8c37, 0 0 35px #ff6a00;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+            background: rgba(255, 140, 55, 0.08);
+            border: 2px solid #ff8c37;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #ff6a00;
+            backdrop-filter: blur(5px);
+            animation: glow 4s infinite alternate;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            padding: 12px 25px;
+            color: white;
+            border: 2px solid #ff8c37;
+            border-radius: 10px;
+            text-shadow: 0 0 10px #ff8c37;
+            box-shadow: 0 0 15px #ff8c37;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #ff8c37;
+            color: black;
+            box-shadow: 0 0 25px #ff8c37;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #ff6a00; }
+            to { box-shadow: 0 0 25px #ff8c37; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>INSTALACIÓN EN VIRTUALBOX</h1>
+
+    <div class="container">
+
+        <p>
+            Se realizó la instalación de siete sistemas operativos en una máquina virtual utilizando la plataforma virtualbox, con el objetivo de analizar su comportamiento, compatibilidad y rendimiento en un entorno controlado. Durante este proceso se observaron las configuraciones necesarias para cada sistema, tales como la asignación de memoria ram, espacio en disco, número de procesadores y tipo de controlador gráfico. Este procedimiento permitió comprender cómo virtualbox simula el hardware y cómo cada sistema operativo se adapta a dichos recursos virtualizados. Además, se identificaron diferencias notables en los tiempos de instalación y en los requerimientos específicos de cada sistema, lo que permitió una comparación detallada entre ellos. La experiencia facilitó también la detección de ajustes óptimos para lograr un desempeño estable dentro del entorno virtual.
+        </p>
+
+        <p>
+            A lo largo de la instalación se registraron las etapas clave del proceso, desde la creación de las máquinas virtuales hasta la configuración final de cada sistema operativo. Se evaluaron aspectos como la compatibilidad de los controladores, el reconocimiento del hardware emulado y la eficiencia general durante la ejecución de tareas básicas. Asimismo, se analizó el impacto de la virtualización en el rendimiento, especialmente en sistemas más exigentes como windows 10 o ubuntu, en comparación con sistemas más livianos. Esta práctica permitió adquirir un entendimiento completo sobre la instalación multientorno y la importancia de ajustar correctamente los parámetros de virtualbox para garantizar su funcionalidad. En conclusión, la investigación demostró que la virtualización es una herramienta indispensable para pruebas, aprendizaje y mantenimiento sin comprometer el equipo físico.
+        </p>
+
+        <a href="index.html" class="back-button">volver al inicio</a>
+<!-- BOTÓN PARA ABRIR VISOR DE IMÁGENES -->
+    <button onclick="abrirVisor()" class="back-button" style="margin-top:20px;">
+        Ver imágenes
+    </button>
+
+<!-- VISOR EMERGENTE -->
+<div id="visor" style="
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    text-align:center;
+    padding-top:50px;
+    z-index:9999;
+">
+
+    <!-- IMAGEN -->
+    <img id="imagenVisor" src="imagen1.jpeg" 
+        style="max-width:90%; max-height:80%; border:3px solid #ff8c37; border-radius:10px;">
+
+    <!-- BOTONES ANTERIOR / SIGUIENTE -->
+    <div style="margin-top:20px;">
+        <button onclick="anterior()" 
+            style="font-size:2rem; padding:10px 20px; margin-right:20px;">&#60;</button>
+
+        <button onclick="siguiente()" 
+            style="font-size:2rem; padding:10px 20px;">&#62;</button>
+    </div>
+
+    <!-- BOTÓN CERRAR -->
+    <div style="margin-top:30px;">
+        <button onclick="cerrarVisor()" 
+            style="font-size:1.5rem; padding:10px 20px; background:#ff8c37; color:white; border:none; border-radius:8px;">
+            Cerrar
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+    let imagenes = ["imagen1.jpeg", "imagen2.jpeg"];
+    let indexActual = 0;
+
+    function abrirVisor() {
+        document.getElementById("visor").style.display = "block";
+        document.getElementById("imagenVisor").src = imagenes[indexActual];
+    }
+
+    function cerrarVisor() {
+        document.getElementById("visor").style.display = "none";
+    }
+
+    function siguiente() {
+        indexActual = (indexActual + 1) % imagenes.length;
+        document.getElementById("imagenVisor").src = imagenes[indexActual];
+    }
+
+    function anterior() {
+        indexActual = (indexActual - 1 + imagenes.length) % imagenes.length;
+        document.getElementById("imagenVisor").src = imagenes[indexActual];
+    }
+
+</script>
